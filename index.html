@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Anatomi Manusia Interaktif HD</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  
+  body {
+    background: radial-gradient(ellipse at center, #1a1f3a 0%, #0a0e27 50%, #000 100%);
+    min-height: 100vh;
+    color: white;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-grid {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 50;
+    background: rgba(10, 14, 39, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 15px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 255, 255, 0.2);
+  }
+
+  .header h1 {
+    font-size: 1.8em;
+    background: linear-gradient(135deg, #00f5ff, #b026ff, #ff00ea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    margin-bottom: 5px;
+  }
+
+  .header p {
+    color: #8892b0;
+    font-size: 0.9em;
+  }
+
+  .hint {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 14, 39, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 12px 25px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    color: #00f5ff;
+    font-size: 0.9em;
+    z-index: 50;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+    50% { box-shadow: 0 0 40px rgba(0, 255, 255, 0.6); }
+  }
+
+  /* Welcome Modal */
+  .welcome-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(15px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 0.5s;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .welcome-box {
+    background: linear-gradient(135deg, rgba(10, 25, 50, 0.95), rgba(20, 10, 40, 0.95));
+    border: 2px solid rgba(0, 255, 255, 0.4);
+    border-radius: 25px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 
+      0 20px 60px rgba(0, 0, 0, 0.8),
+      0 0 80px rgba(0, 255, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .welcome-box::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(0, 255, 255, 0.1), transparent, rgba(176, 38, 255, 0.1), transparent);
+    animation: rotate 10s linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+
+  .welcome-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+    position: relative;
+    z-index: 1;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .welcome-title {
+    font-size: 2.5em;
+    background: linear-gradient(135deg, #00f5ff, #b026ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .welcome-text {
+    color: #ccd6f6;
+    line-height: 1.8;
+    font-size: 1.05em;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .welcome-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature-item {
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    color: #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feature-icon {
+    font-size: 1.5em;
+  }
+
+  .welcome-btn {
+    background: linear-gradient(135deg, #00f5ff, #b026ff);
+    border: none;
+    color: white;
+    padding: 18px 50px;
+    border-radius: 30px;
+    font-size: 1.2em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0, 245, 255, 0.4);
+    letter-spacing: 1px;
+  }
+
+  .welcome-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 245, 255, 0.6);
+  }
+
+  /* Body Container */
+  .body-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 800px;
+    z-index: 10;
+    transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .body-container.zoomed {
+    transform: translate(-50%, -50%) scale(2.5);
+  }
+
+  .body-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 20px 60px rgba(0, 255, 255, 0.3));
+  }
+
+  .body-part {
+    cursor: pointer;
+    transition: all 0.4s;
+  }
+
+  .body-part:hover {
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(0, 255, 255, 0.8));
+  }
+
+  .skin-layer {
+    transition: opacity 1.5s ease;
+  }
+
+  .skin-layer.transparent {
+    opacity: 0.15;
+  }
+
+  .organ {
+    opacity: 0;
+    transition: opacity 1s ease;
+    cursor: pointer;
+  }
+
+  .organ.visible {
+    opacity: 1;
+  }
+
+  .organ:hover {
+    filter: brightness(1.4) drop-shadow(0 0 20px currentColor);
+  }
+
+  .back-btn {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    background: rgba(255, 0, 100, 0.2);
+    border: 1px solid rgba(255, 0, 100, 0.5);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 700;
+    z-index: 100;
+    display: none;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .back-btn.show {
+    display: block;
+    animation: slideIn 0.4s;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .back-btn:hover {
+    background: rgba(255, 0, 100, 0.4);
+    transform: scale(1.05);
+  }
+
+  /* Organ Info Modal */
+  .organ-modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(15px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .organ-modal.show {
+    display: flex;
+    animation: fadeIn 0.4s;
+  }
+
+  .organ-modal-content {
+    background: linear-gradient(135deg, rgba(10, 25, 50, 0.98), rgba(20, 10, 40, 0.98));
+    border: 2px solid rgba(0, 255, 255, 0.4);
+    border-radius: 25px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px;
+    position: relative;
+    animation: slideUp 0.5s;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 255, 255, 0.3);
+  }
+
+  .organ-modal-content::-webkit-scrollbar { width: 6px; }
+  .organ-modal-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 3px; }
+  .organ-modal-content::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f5ff, #b026ff); border-radius: 3px; }
+
+  .organ-modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: rgba(255, 0, 100, 0.2);
+    border: 1px solid rgba(255, 0, 100, 0.5);
+    color: white;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.3em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+  }
+
+  .organ-modal-close:hover {
+    background: rgba(255, 0, 100, 0.5);
+    transform: rotate(90deg);
+  }
+
+  .organ-modal-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+  }
+
+  .organ-modal-icon {
+    font-size: 5em;
+    margin-bottom: 15px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .organ-modal-title {
+    font-size: 2.5em;
+    background: linear-gradient(135deg, #00f5ff, #b026ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+
+  .organ-modal-latin {
+    color: #8892b0;
+    font-style: italic;
+    font-size: 1.1em;
+  }
+
+  .organ-modal-section {
+    margin-bottom: 25px;
+  }
+
+  .organ-modal-section h3 {
+    background: linear-gradient(135deg, #00f5ff, #b026ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 1.4em;
+    margin-bottom: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .organ-modal-section p {
+    color: #e0e0e0;
+    line-height: 1.8;
+    font-size: 1.05em;
+  }
+
+  .organ-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+  }
+
+  .organ-stat {
+    background: rgba(0, 255, 255, 0.08);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    padding: 18px;
+    border-radius: 15px;
+    transition: all 0.3s;
+  }
+
+  .organ-stat:hover {
+    background: rgba(0, 255, 255, 0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 255, 255, 0.2);
+  }
+
+  .organ-stat-label {
+    color: #8892b0;
+    font-size: 0.8em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .organ-stat-value {
+    color: white;
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+
+  .organ-facts {
+    list-style: none;
+    padding: 0;
+  }
+
+  .organ-facts li {
+    padding: 12px 0 12px 35px;
+    position: relative;
+    color: #e0e0e0;
+    line-height: 1.6;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 1em;
+  }
+
+  .organ-facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    font-size: 1.1em;
+  }
+
+  .organ-facts li:last-child { border-bottom: none; }
+
+  .body-part-label {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: 700;
+    color: #00f5ff;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    white-space: nowrap;
+    z-index: 20;
+  }
+
+  .body-part:hover + .body-part-label,
+  .body-part-label.show {
+    opacity: 1;
+  }
+
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.3em; }
+    .body-container { width: 350px; height: 600px; }
+    .body-container.zoomed { transform: translate(-50%, -50%) scale(1.8); }
+    .welcome-title { font-size: 1.8em; }
+    .welcome-features { grid-template-columns: 1fr; }
+    .organ-stats { grid-template-columns: 1fr; }
+    .organ-modal-title { font-size: 1.8em; }
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<div class="header">
+  <h1>🧬 Anatomi Manusia HD</h1>
+  <p>Jelajahi tubuh manusia secara interaktif</p>
+</div>
+
+<div class="hint" id="hint">💡 Klik bagian tubuh untuk melihat organnya</div>
+
+<!-- Welcome Modal -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <span class="welcome-icon">🧬</span>
+    <h1 class="welcome-title">Selamat Datang!</h1>
+    <p class="welcome-text">
+      Jelajahi keajaiban tubuh manusia secara interaktif! Website ini akan membawa kamu melihat 
+      <strong style="color: #00f5ff;">organ-organ dalam</strong> yang tersembunyi di balik kulit.
+    </p>
+    <div class="welcome-features">
+      <div class="feature-item">
+        <span class="feature-icon">👆</span>
+        <span>Klik bagian tubuh</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🔍</span>
+        <span>Zoom otomatis</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🫀</span>
+        <span>Lihat organ dalam</span>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📚</span>
+        <span>Info lengkap</span>
+      </div>
+    </div>
+    <button class="welcome-btn" onclick="startExploration()">🚀 MULAI EKSPLORASI</button>
+  </div>
+</div>
+
+<!-- Body Container -->
+<div class="body-container" id="bodyContainer">
+  <svg class="body-svg" viewBox="0 0 400 700" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Skin gradient -->
+      <radialGradient id="skinGrad" cx="50%" cy="30%">
+        <stop offset="0%" stop-color="#f4c4a0"/>
+        <stop offset="50%" stop-color="#e8a880"/>
+        <stop offset="100%" stop-color="#c88860"/>
+      </radialGradient>
+      
+      <!-- Muscle gradient -->
+      <radialGradient id="muscleGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ff4466"/>
+        <stop offset="100%" stop-color="#aa1133"/>
+      </radialGradient>
+      
+      <!-- Blood gradient -->
+      <radialGradient id="bloodGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ff2244"/>
+        <stop offset="100%" stop-color="#880011"/>
+      </radialGradient>
+      
+      <!-- Bone gradient -->
+      <radialGradient id="boneGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="100%" stop-color="#ccccaa"/>
+      </radialGradient>
+      
+      <!-- Brain gradient -->
+      <radialGradient id="brainGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffaaaa"/>
+        <stop offset="100%" stop-color="#aa5566"/>
+      </radialGradient>
+      
+      <!-- Heart gradient -->
+      <radialGradient id="heartGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ff3355"/>
+        <stop offset="100%" stop-color="#880022"/>
+      </radialGradient>
+      
+      <!-- Lung gradient -->
+      <radialGradient id="lungGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffaaaa"/>
+        <stop offset="100%" stop-color="#aa4455"/>
+      </radialGradient>
+      
+      <!-- Liver gradient -->
+      <radialGradient id="liverGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#aa3322"/>
+        <stop offset="100%" stop-color="#551100"/>
+      </radialGradient>
+      
+      <!-- Stomach gradient -->
+      <radialGradient id="stomachGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffccaa"/>
+        <stop offset="100%" stop-color="#aa6644"/>
+      </radialGradient>
+      
+      <!-- Kidney gradient -->
+      <radialGradient id="kidneyGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#aa4433"/>
+        <stop offset="100%" stop-color="#552211"/>
+      </radialGradient>
+      
+      <!-- Intestine gradient -->
+      <radialGradient id="intestineGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffaa88"/>
+        <stop offset="100%" stop-color="#aa5544"/>
+      </radialGradient>
+      
+      <!-- Nerve gradient -->
+      <radialGradient id="nerveGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffffaa"/>
+        <stop offset="100%" stop-color="#aaaa44"/>
+      </radialGradient>
+      
+      <!-- Eye gradient -->
+      <radialGradient id="eyeGrad" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="70%" stop-color="#4488cc"/>
+        <stop offset="100%" stop-color="#224466"/>
+      </radialGradient>
+      
+      <!-- Glow filter -->
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- BODY PARTS (SKIN LAYER) -->
+    <g class="skin-layer" id="skinLayer">
+      <!-- Head -->
+      <ellipse class="body-part" data-part="head" cx="200" cy="80" rx="55" ry="65" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Neck -->
+      <rect class="body-part" data-part="neck" x="175" y="140" width="50" height="50" rx="10" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Chest/Torso -->
+      <path class="body-part" data-part="chest" d="M 130 190 Q 130 180 150 180 L 250 180 Q 270 180 270 190 L 280 320 Q 280 340 260 340 L 140 340 Q 120 340 120 320 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Abdomen -->
+      <path class="body-part" data-part="abdomen" d="M 140 340 L 260 340 L 250 430 Q 250 450 230 450 L 170 450 Q 150 450 150 430 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Left Arm -->
+      <path class="body-part" data-part="leftArm" d="M 130 190 Q 100 200 90 250 L 80 340 Q 75 360 90 365 L 105 360 Q 115 355 115 340 L 125 250 Q 130 220 130 190" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Right Arm -->
+      <path class="body-part" data-part="rightArm" d="M 270 190 Q 300 200 310 250 L 320 340 Q 325 360 310 365 L 295 360 Q 285 355 285 340 L 275 250 Q 270 220 270 190" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Left Thigh -->
+      <path class="body-part" data-part="leftThigh" d="M 150 450 L 200 450 L 195 560 Q 195 580 175 580 L 155 580 Q 140 580 140 560 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Right Thigh -->
+      <path class="body-part" data-part="rightThigh" d="M 200 450 L 250 450 L 260 560 Q 260 580 245 580 L 225 580 Q 205 580 205 560 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Left Calf -->
+      <path class="body-part" data-part="leftCalf" d="M 155 580 L 195 580 L 190 670 Q 190 690 175 690 L 165 690 Q 150 690 150 670 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+      
+      <!-- Right Calf -->
+      <path class="body-part" data-part="rightCalf" d="M 205 580 L 245 580 L 250 670 Q 250 690 235 690 L 225 690 Q 210 690 210 670 Z" fill="url(#skinGrad)" stroke="#a06040" stroke-width="2"/>
+    </g>
+
+    <!-- ORGANS (HIDDEN INITIALLY) -->
+    <g id="organsLayer" style="display: none;">
+      <!-- HEAD ORGANS -->
+      <g class="organ-group" data-group="head" style="display: none;">
+        <!-- Brain -->
+        <ellipse class="organ" data-organ="brain" cx="200" cy="65" rx="40" ry="35" fill="url(#brainGrad)" stroke="#883344" stroke-width="2" filter="url(#glow)"/>
+        <path class="organ" data-organ="brain" d="M 170 65 Q 180 55 190 60 Q 200 50 210 60 Q 220 55 230 65" fill="none" stroke="#883344" stroke-width="1.5"/>
+        
+        <!-- Left Eye -->
+        <ellipse class="organ" data-organ="eye" cx="180" cy="80" rx="10" ry="8" fill="url(#eyeGrad)" stroke="#224466" stroke-width="1.5"/>
+        <circle cx="180" cy="80" r="4" fill="#000"/>
+        
+        <!-- Right Eye -->
+        <ellipse class="organ" data-organ="eye" cx="220" cy="80" rx="10" ry="8" fill="url(#eyeGrad)" stroke="#224466" stroke-width="1.5"/>
+        <circle cx="220" cy="80" r="4" fill="#000"/>
+        
+        <!-- Nose -->
+        <path class="organ" data-organ="nose" d="M 200 85 L 195 100 L 200 105 L 205 100 Z" fill="#d49878" stroke="#a06040" stroke-width="1"/>
+        
+        <!-- Mouth -->
+        <path class="organ" data-organ="mouth" d="M 185 115 Q 200 125 215 115" fill="#aa3344" stroke="#661122" stroke-width="1.5"/>
+        
+        <!-- Ear Left -->
+        <ellipse class="organ" data-organ="ear" cx="148" cy="85" rx="8" ry="15" fill="#e8a880" stroke="#a06040" stroke-width="1.5"/>
+        
+        <!-- Ear Right -->
+        <ellipse class="organ" data-organ="ear" cx="252" cy="85" rx="8" ry="15" fill="#e8a880" stroke="#a06040" stroke-width="1.5"/>
+      </g>
+
+      <!-- NECK ORGANS -->
+      <g class="organ-group" data-group="neck" style="display: none;">
+        <!-- Thyroid -->
+        <path class="organ" data-organ="thyroid" d="M 185 160 Q 200 155 215 160 L 210 175 Q 200 180 190 175 Z" fill="#cc6655" stroke="#883322" stroke-width="1.5" filter="url(#glow)"/>
+        
+        <!-- Trachea -->
+        <rect class="organ" data-organ="trachea" x="195" y="145" width="10" height="40" rx="3" fill="#ffccaa" stroke="#aa6644" stroke-width="1.5"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 180 150 L 180 190 M 220 150 L 220 190" stroke="url(#bloodGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- CHEST ORGANS -->
+      <g class="organ-group" data-group="chest" style="display: none;">
+        <!-- Heart -->
+        <path class="organ" data-organ="heart" d="M 200 240 C 180 220 160 230 160 250 C 160 270 180 290 200 310 C 220 290 240 270 240 250 C 240 230 220 220 200 240" fill="url(#heartGrad)" stroke="#660011" stroke-width="2" filter="url(#glow)"/>
+        
+        <!-- Left Lung -->
+        <ellipse class="organ" data-organ="lung" cx="155" cy="250" rx="30" ry="50" fill="url(#lungGrad)" stroke="#883344" stroke-width="2"/>
+        <path class="organ" data-organ="lung" d="M 140 230 Q 155 240 170 230 M 140 250 Q 155 260 170 250 M 140 270 Q 155 280 170 270" stroke="#883344" stroke-width="1" fill="none"/>
+        
+        <!-- Right Lung -->
+        <ellipse class="organ" data-organ="lung" cx="245" cy="250" rx="30" ry="50" fill="url(#lungGrad)" stroke="#883344" stroke-width="2"/>
+        <path class="organ" data-organ="lung" d="M 230 230 Q 245 240 260 230 M 230 250 Q 245 260 260 250 M 230 270 Q 245 280 260 270" stroke="#883344" stroke-width="1" fill="none"/>
+        
+        <!-- Ribs -->
+        <path class="organ" data-organ="rib" d="M 140 220 Q 200 210 260 220 M 135 240 Q 200 230 265 240 M 135 260 Q 200 250 265 260 M 140 280 Q 200 270 260 280" stroke="url(#boneGrad)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- ABDOMEN ORGANS -->
+      <g class="organ-group" data-group="abdomen" style="display: none;">
+        <!-- Stomach -->
+        <path class="organ" data-organ="stomach" d="M 180 360 Q 170 380 175 400 Q 185 410 200 405 Q 210 395 205 375 Q 200 360 180 360" fill="url(#stomachGrad)" stroke="#884422" stroke-width="2" filter="url(#glow)"/>
+        
+        <!-- Liver -->
+        <path class="organ" data-organ="liver" d="M 210 355 Q 240 355 250 370 Q 255 385 240 395 Q 220 400 210 390 Q 205 375 210 355" fill="url(#liverGrad)" stroke="#441100" stroke-width="2"/>
+        
+        <!-- Kidneys -->
+        <ellipse class="organ" data-organ="kidney" cx="165" cy="390" rx="12" ry="20" fill="url(#kidneyGrad)" stroke="#441100" stroke-width="1.5"/>
+        <ellipse class="organ" data-organ="kidney" cx="235" cy="390" rx="12" ry="20" fill="url(#kidneyGrad)" stroke="#441100" stroke-width="1.5"/>
+        
+        <!-- Intestines -->
+        <path class="organ" data-organ="intestine" d="M 170 410 Q 180 420 190 415 Q 200 425 210 415 Q 220 425 230 415" stroke="url(#intestineGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path class="organ" data-organ="intestine" d="M 175 425 Q 185 435 195 430 Q 205 440 215 430 Q 225 440 230 425" stroke="url(#intestineGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- LEFT ARM ORGANS -->
+      <g class="organ-group" data-group="leftArm" style="display: none;">
+        <!-- Bones -->
+        <rect class="organ" data-organ="bone" x="95" y="210" width="12" height="60" rx="4" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        <rect class="organ" data-organ="bone" x="92" y="280" width="14" height="70" rx="5" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 88 220 Q 95 215 105 220 L 105 265 Q 95 270 88 265 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        <path class="organ" data-organ="muscle" d="M 88 285 Q 95 280 108 285 L 108 345 Q 95 350 88 345 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 95 210 L 95 360 M 105 210 L 105 360" stroke="url(#bloodGrad)" stroke-width="3" fill="none"/>
+        
+        <!-- Nerves -->
+        <path class="organ" data-organ="nerve" d="M 100 210 L 100 360" stroke="url(#nerveGrad)" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+      </g>
+
+      <!-- RIGHT ARM ORGANS -->
+      <g class="organ-group" data-group="rightArm" style="display: none;">
+        <!-- Bones -->
+        <rect class="organ" data-organ="bone" x="293" y="210" width="12" height="60" rx="4" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        <rect class="organ" data-organ="bone" x="294" y="280" width="14" height="70" rx="5" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 295 220 Q 302 215 312 220 L 312 265 Q 302 270 295 265 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        <path class="organ" data-organ="muscle" d="M 292 285 Q 302 280 312 285 L 312 345 Q 302 350 292 345 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 295 210 L 295 360 M 305 210 L 305 360" stroke="url(#bloodGrad)" stroke-width="3" fill="none"/>
+        
+        <!-- Nerves -->
+        <path class="organ" data-organ="nerve" d="M 300 210 L 300 360" stroke="url(#nerveGrad)" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+      </g>
+
+      <!-- LEFT THIGH ORGANS -->
+      <g class="organ-group" data-group="leftThigh" style="display: none;">
+        <!-- Femur -->
+        <rect class="organ" data-organ="bone" x="168" y="460" width="18" height="110" rx="6" fill="url(#boneGrad)" stroke="#888866" stroke-width="2"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 155 470 Q 175 465 195 470 L 190 555 Q 175 560 160 555 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1.5"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 175 460 L 175 575 M 185 460 L 185 575" stroke="url(#bloodGrad)" stroke-width="4" fill="none"/>
+      </g>
+
+      <!-- RIGHT THIGH ORGANS -->
+      <g class="organ-group" data-group="rightThigh" style="display: none;">
+        <!-- Femur -->
+        <rect class="organ" data-organ="bone" x="214" y="460" width="18" height="110" rx="6" fill="url(#boneGrad)" stroke="#888866" stroke-width="2"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 205 470 Q 225 465 245 470 L 240 555 Q 225 560 210 555 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1.5"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 215 460 L 215 575 M 225 460 L 225 575" stroke="url(#bloodGrad)" stroke-width="4" fill="none"/>
+      </g>
+
+      <!-- LEFT CALF ORGANS -->
+      <g class="organ-group" data-group="leftCalf" style="display: none;">
+        <!-- Tibia -->
+        <rect class="organ" data-organ="bone" x="168" y="590" width="14" height="95" rx="5" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 158 600 Q 175 595 188 600 L 185 670 Q 175 675 163 670 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 172 590 L 172 685 M 180 590 L 180 685" stroke="url(#bloodGrad)" stroke-width="3" fill="none"/>
+      </g>
+
+      <!-- RIGHT CALF ORGANS -->
+      <g class="organ-group" data-group="rightCalf" style="display: none;">
+        <!-- Tibia -->
+        <rect class="organ" data-organ="bone" x="218" y="590" width="14" height="95" rx="5" fill="url(#boneGrad)" stroke="#888866" stroke-width="1.5"/>
+        
+        <!-- Muscles -->
+        <path class="organ" data-organ="muscle" d="M 212 600 Q 225 595 242 600 L 237 670 Q 225 675 217 670 Z" fill="url(#muscleGrad)" stroke="#880022" stroke-width="1"/>
+        
+        <!-- Blood vessels -->
+        <path class="organ" data-organ="bloodVessel" d="M 220 590 L 220 685 M 228 590 L 228 685" stroke="url(#bloodGrad)" stroke-width="3" fill="none"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<button class="back-btn" id="backBtn" onclick="resetView()">← Kembali ke Tubuh Utuh</button>
+
+<!-- Organ Info Modal -->
+<div class="organ-modal" id="organModal">
+  <div class="organ-modal-content" id="organModalContent"></div>
+</div>
+
+<script>
+// ============ AUDIO SYSTEM ============
+let audioContext = null;
+
+function initAudio() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+// Pleasant welcome chime (major chord arpeggio)
+function playWelcomeChime() {
+  initAudio();
+  const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+  const now = audioContext.currentTime;
+  
+  notes.forEach((freq, i) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + i * 0.15);
+    
+    gain.gain.setValueAtTime(0, now + i * 0.15);
+    gain.gain.linearRampToValueAtTime(0.3, now + i * 0.15 + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.15 + 0.8);
+    
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    
+    osc.start(now + i * 0.15);
+    osc.stop(now + i * 0.15 + 0.8);
+  });
+}
+
+// Click sound (soft tick)
+function playClickSound() {
+  initAudio();
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(800, audioContext.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
+  
+  gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
+  
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  
+  osc.start();
+  osc.stop(audioContext.currentTime + 0.15);
+}
+
+// Organ reveal sound (magical whoosh)
+function playRevealSound() {
+  initAudio();
+  const now = audioContext.currentTime;
+  
+  // Rising sweep
+  const osc1 = audioContext.createOscillator();
+  const gain1 = audioContext.createGain();
+  osc1.type = 'sine';
+  osc1.frequency.setValueAtTime(200, now);
+  osc1.frequency.exponentialRampToValueAtTime(800, now + 0.5);
+  gain1.gain.setValueAtTime(0, now);
+  gain1.gain.linearRampToValueAtTime(0.2, now + 0.2);
+  gain1.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+  osc1.connect(gain1);
+  gain1.connect(audioContext.destination);
+  osc1.start(now);
+  osc1.stop(now + 0.6);
+  
+  // Sparkle
+  [1200, 1500, 1800].forEach((freq, i) => {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, now + 0.3 + i * 0.1);
+    gain.gain.setValueAtTime(0, now + 0.3 + i * 0.1);
+    gain.gain.linearRampToValueAtTime(0.15, now + 0.35 + i * 0.1);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6 + i * 0.1);
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+    osc.start(now + 0.3 + i * 0.1);
+    osc.stop(now + 0.7 + i * 0.1);
+  });
+}
+
+// ============ ORGAN DATA ============
+const ORGAN_DATA = {
+  brain: {
+    icon: '',
+    name: 'Otak',
+    latin: 'Cerebrum',
+    stats: {
+      'Berat': '1.4 kg',
+      'Sel Saraf': '86 miliar',
+      'Energi': '20% tubuh',
+      'Kecepatan': '120 m/s'
+    },
+    description: 'Otak adalah pusat kendali tubuh manusia. Mengontrol pikiran, memori, emosi, sentuhan, motorik, visi, pernapasan, suhu, lapar, dan setiap proses yang mengatur tubuh kita.',
+    facts: [
+      'Otak menggunakan 20% oksigen dan darah tubuh',
+      'Tidak bisa merasakan sakit (tidak ada reseptor nyeri)',
+      'Menghasilkan listrik cukup untuk menyalakan lampu kecil',
+      '75% komposisinya adalah air',
+      'Informasi bergerak 268 mph di otak',
+      'Otak wanita 10% lebih kecil dari pria tapi lebih efisien'
+    ]
+  },
+  eye: {
+    icon: '👁️',
+    name: 'Mata',
+    latin: 'Oculus',
+    stats: {
+      'Diameter': '24 mm',
+      'Berat': '7.5 gram',
+      'Resolusi': '576 megapixel',
+      'Otot': '6 otot'
+    },
+    description: 'Mata adalah organ penglihatan yang mendeteksi cahaya dan mengubahnya menjadi impuls elektrokimia di sel saraf. Mata manusia bisa membedakan sekitar 10 juta warna berbeda.',
+    facts: [
+      'Mata bisa membedakan 10 juta warna',
+      'Berkedip 15-20 kali per menit',
+      'Otot mata paling aktif di tubuh (100,000 gerakan/hari)',
+      'Bisa melihat cahaya lilin dari 30 mil',
+      'Retina memiliki 120 juta sel batang',
+      'Mata bayi tidak menghasilkan air mata sampai 1-3 bulan'
+    ]
+  },
+  nose: {
+    icon: '👃',
+    name: 'Hidung',
+    latin: 'Nasus',
+    stats: {
+      'Reseptor': '400 jenis',
+      'Bau/hari': '10,000+',
+      'Rambut': '20,000 helai',
+      'Fungsi': 'Pernapasan & Penciuman'
+    },
+    description: 'Hidung adalah organ penciuman dan bagian dari sistem pernapasan. Menyaring, menghangatkan, dan melembabkan udara yang kita hirup. Juga bertanggung jawab atas indra penciuman.',
+    facts: [
+      'Hidung bisa mengingat 50,000 bau berbeda',
+      'Produksi 1 liter lendir per hari',
+      'Bau terkait langsung dengan memori',
+      'Hidung bisa mendeteksi bau dalam 1/1000 detik',
+      'Rambut hidung menyaring partikel debu',
+      'Penciuman memudar 50% di usia 60'
+    ]
+  },
+  mouth: {
+    icon: '👄',
+    name: 'Mulut',
+    latin: 'Os',
+    stats: {
+      'Gigi': '32 buah',
+      'Kelenjar Ludah': '3 pasang',
+      'Ludah/hari': '1-1.5 liter',
+      'Otot': '17 otot'
+    },
+    description: 'Mulut adalah awal sistem pencernaan. Tempat makanan dikunyah, dicampur air liur, dan ditelan. Juga berfungsi untuk berbicara dan bernapas.',
+    facts: [
+      'Mulut memproduksi 1-1.5 liter air liur per hari',
+      'Ludah membantu mencerna makanan',
+      'Lidah punya 10,000+ taste buds',
+      'Enamel gigi adalah zat terkeras di tubuh',
+      'Mulut adalah rumah 600+ jenis bakteri',
+      'Rata-rata orang berbicara 4,000 kata per hari'
+    ]
+  },
+  ear: {
+    icon: '👂',
+    name: 'Telinga',
+    latin: 'Auris',
+    stats: {
+      'Tulang': '3 tulang',
+      'Frekuensi': '20-20,000 Hz',
+      'Keseimbangan': 'Sistem vestibular',
+      'Tumbuh': 'Sepanjang hidup'
+    },
+    description: 'Telinga adalah organ pendengaran dan keseimbangan. Terdiri dari telinga luar, tengah, dan dalam. Mengubah gelombang suara menjadi sinyal saraf yang dikirim ke otak.',
+    facts: [
+      'Telinga tidak pernah berhenti mendengar (bahkan saat tidur)',
+      'Tulang terkecil di tubuh ada di telinga (stapes)',
+      'Telinga terus tumbuh sepanjang hidup',
+      'Bisa mendeteksi 400,000 suara berbeda',
+      'Telinga dalam mengontrol keseimbangan',
+      'Kunyah permen karet saat pesawat turun melindungi telinga'
+    ]
+  },
+  thyroid: {
+    icon: '🦋',
+    name: 'Kelenjar Tiroid',
+    latin: 'Glandula thyroidea',
+    stats: {
+      'Berat': '25-30 gram',
+      'Hormon': 'T3, T4, Kalsitonin',
+      'Bentuk': 'Kupu-kupu',
+      'Lokasi': 'Leher depan'
+    },
+    description: 'Kelenjar tiroid adalah kelenjar endokrin berbentuk kupu-kupu di leher. Menghasilkan hormon yang mengatur metabolisme, pertumbuhan, dan perkembangan tubuh.',
+    facts: [
+      'Mengontrol metabolisme seluruh tubuh',
+      'Bentuk seperti kupu-kupu',
+      'Membutuhkan yodium untuk berfungsi',
+      'Wanita 5x lebih sering kena gangguan tiroid',
+      'Mengatur suhu tubuh dan detak jantung',
+      'Penting untuk perkembangan otak bayi'
+    ]
+  },
+  trachea: {
+    icon: '🌬️',
+    name: 'Tenggorokan (Trakea)',
+    latin: 'Trachea',
+    stats: {
+      'Panjang': '10-12 cm',
+      'Diameter': '2-2.5 cm',
+      'Cincin': '16-20 cincin',
+      'Fungsi': 'Saluran napas'
+    },
+    description: 'Trakea adalah saluran yang menghubungkan laring dengan bronkus. Terdiri dari 16-20 cincin tulang rawan berbentuk C yang menjaga saluran tetap terbuka.',
+    facts: [
+      'Dilapisi silia yang menyaring debu',
+      'Cincin tulang rawan berbentuk C',
+      'Produksi 30 ml lendir per hari',
+      'Batuk adalah refleks untuk membersihkan trakea',
+      'Diameter bisa menyempit saat asma',
+      'Terbagi menjadi 2 bronkus di paru-paru'
+    ]
+  },
+  bloodVessel: {
+    icon: '🩸',
+    name: 'Pembuluh Darah',
+    latin: 'Vas sanguineum',
+    stats: {
+      'Total panjang': '100,000 km',
+      'Jenis': 'Arteri, Vena, Kapiler',
+      'Kecepatan': '1.6 km/jam',
+      'Volume': '5 liter darah'
+    },
+    description: 'Pembuluh darah adalah jaringan tubular yang mengangkut darah ke seluruh tubuh. Terdiri dari arteri (membawa darah dari jantung), vena (kembali ke jantung), dan kapiler (pertukaran zat).',
+    facts: [
+      'Total panjang 100,000 km (cukup kelilingi Bumi 2.5x)',
+      'Darah beredar seluruh tubuh dalam 20 detik',
+      'Kapiler hanya selebar 1 sel darah merah',
+      'Arteri lebih tebal dan kuat dari vena',
+      'Jantung memompa 7,500 liter darah per hari',
+      'Pembuluh darah bisa berkontraksi dan melebar'
+    ]
+  },
+  heart: {
+    icon: '❤️',
+    name: 'Jantung',
+    latin: 'Cor',
+    stats: {
+      'Berat': '300 gram',
+      'Detak/hari': '100,000x',
+      'Pompa/hari': '7,500 liter',
+      'Ukuran': 'Sekepalan tangan'
+    },
+    description: 'Jantung adalah organ otot yang memompa darah ke seluruh tubuh. Berdetak sekitar 100,000 kali per hari dan memompa sekitar 7,500 liter darah setiap harinya.',
+    facts: [
+      'Berdetak 2.5 miliar kali seumur hidup',
+      'Bisa berdetak di luar tubuh (punya listrik sendiri)',
+      'Jantung wanita berdetak lebih cepat dari pria',
+      'Memompa darah ke 60,000 mil pembuluh darah',
+      'Jantung bayi berdetak 2x lebih cepat',
+      'Jantung menghasilkan tekanan cukup untuk menyemprot darah 9 meter'
+    ]
+  },
+  lung: {
+    icon: '',
+    name: 'Paru-paru',
+    latin: 'Pulmo',
+    stats: {
+      'Kapasitas': '6 liter',
+      'Alveoli': '300-500 juta',
+      'Napasan/hari': '20,000x',
+      'Permukaan': '70 m²'
+    },
+    description: 'Paru-paru adalah organ pernapasan utama. Tempat pertukaran oksigen dan karbon dioksida. Paru-paru kanan memiliki 3 lobus, kiri 2 lobus (lebih kecil untuk jantung).',
+    facts: [
+      'Paru-paru kanan lebih besar dari kiri',
+      'Jika direntangkan, luasnya = lapangan tenis',
+      'Bernapas 20,000 kali per hari',
+      'Paru-paru bisa mengapung di air',
+      'Wanita bernapas lebih cepat dari pria',
+      'Puncak fungsi paru-paru di usia 25'
+    ]
+  },
+  rib: {
+    icon: '🦴',
+    name: 'Tulang Rusuk',
+    latin: 'Costa',
+    stats: {
+      'Jumlah': '24 tulang (12 pasang)',
+      'Panjang': 'Bervariasi',
+      'Fungsi': 'Lindungi organ',
+      'Gerakan': '3-5 cm saat napas'
+    },
+    description: 'Tulang rusuk adalah 12 pasang tulang yang membentuk rongga dada. Melindungi jantung, paru-paru, dan pembuluh darah besar. Bergerak saat bernapas.',
+    facts: [
+      '7 pasang rusuk pertama menempel langsung ke sternum',
+      'Rusuk bergerak 3-5 cm saat bernapas dalam',
+      'Patah rusuk paling sering di rusuk 4-9',
+      '1% orang punya rusuk tambahan (rusuk servikal)',
+      'Melindungi jantung dan paru-paru',
+      'Rusuk paling panjang sekitar 25 cm'
+    ]
+  },
+  stomach: {
+    icon: '',
+    name: 'Lambung',
+    latin: 'Gaster',
+    stats: {
+      'Kapasitas': '1-1.5 liter',
+      'Asam': 'pH 1.5-3.5',
+      'Enzim': 'Pepsin, Lipase',
+      'Waktu cerna': '2-5 jam'
+    },
+    description: 'Lambung adalah organ pencernaan berbentuk J yang mencerna makanan dengan asam kuat dan enzim. Dapat meregang hingga menampung 1 liter makanan.',
+    facts: [
+      'Asam lambung bisa melarutkan logam',
+      'Lambung ganti lapisan setiap 3-4 hari',
+      'Produksi 2-3 liter asam per hari',
+      'Bisa mencerna makanan dalam 2-5 jam',
+      'Perut berbunyi karena gerakan gas dan cairan',
+      'Lambung tidak mencerna dirinya sendiri karena lapisan lendir'
+    ]
+  },
+  liver: {
+    icon: '',
+    name: 'Hati',
+    latin: 'Hepar',
+    stats: {
+      'Berat': '1.5 kg',
+      'Fungsi': '500+ fungsi',
+      'Regenerasi': 'Bisa tumbuh kembali',
+      'Darah': '1.5 liter/menit'
+    },
+    description: 'Hati adalah organ terbesar di dalam tubuh. Memiliki lebih dari 500 fungsi termasuk detoksifikasi, produksi empedu, metabolisme, dan penyimpanan energi.',
+    facts: [
+      'Satu-satunya organ yang bisa regenerasi',
+      'Bisa tumbuh kembali dari 25% ukuran asli',
+      'Menyaring 1.5 liter darah per menit',
+      'Memproduksi 800-1000 ml empedu per hari',
+      'Menyimpan vitamin A, D, B12',
+      'Menghasilkan protein untuk pembekuan darah'
+    ]
+  },
+  kidney: {
+    icon: '🫘',
+    name: 'Ginjal',
+    latin: 'Ren',
+    stats: {
+      'Jumlah': '2 buah',
+      'Berat': '150 gram each',
+      'Filter/hari': '180 liter',
+      'Urine/hari': '1-2 liter'
+    },
+    description: 'Ginjal adalah organ berbentuk kacang yang menyaring darah, membuang limbah, dan mengatur keseimbangan cairan. Setiap ginjal memiliki 1 juta nefron.',
+    facts: [
+      'Menyaring 180 liter darah per hari',
+      'Menghasilkan 1-2 liter urine per hari',
+      'Ginjal kiri lebih tinggi dari kanan',
+      'Bisa berfungsi dengan 1 ginjal saja',
+      'Mengatur tekanan darah',
+      'Memproduksi hormon eritropoietin (produksi sel darah merah)'
+    ]
+  },
+  intestine: {
+    icon: '🌀',
+    name: 'Usus',
+    latin: 'Intestinum',
+    stats: {
+      'Usus halus': '6-7 meter',
+      'Usus besar': '1.5 meter',
+      'Bakteri': '100 triliun',
+      'Permukaan': '32 m²'
+    },
+    description: 'Usus adalah saluran pencernaan panjang yang mencerna makanan dan menyerap nutrisi. Terdiri dari usus halus (penyerapan) dan usus besar (penyerapan air).',
+    facts: [
+      'Usus halus panjangnya 6-7 meter',
+      'Memiliki 100 triliun bakteri (mikrobioma)',
+      '90% serotonin diproduksi di usus',
+      'Usus besar menyerap air dari makanan',
+      'Permukaan usus = lapangan badminton',
+      'Makanan butuh 24-72 jam melewati usus'
+    ]
+  },
+  muscle: {
+    icon: '',
+    name: 'Otot',
+    latin: 'Musculus',
+    stats: {
+      'Jumlah': '600+ otot',
+      'Berat': '40% tubuh',
+      'Jenis': '3 jenis',
+      'Kekuatan': 'Bervariasi'
+    },
+    description: 'Otot adalah jaringan yang berkontraksi untuk menghasilkan gerakan. Ada 3 jenis: otot rangka (sukarela), otot polos (organ dalam), dan otot jantung.',
+    facts: [
+      'Tubuh memiliki 600+ otot',
+      'Otot membentuk 40% berat tubuh',
+      'Otot terkuat: masseter (rahang)',
+      'Otot terbesar: gluteus maximus (bokong)',
+      'Otot terkecil: stapedius (telinga)',
+      'Butuh 17 otot untuk tersenyum, 43 untuk cemberut'
+    ]
+  },
+  bone: {
+    icon: '',
+    name: 'Tulang',
+    latin: 'Os',
+    stats: {
+      'Jumlah': '206 tulang',
+      'Kekuatan': '5x besi',
+      'Mineral': 'Kalsium, Fosfor',
+      'Sumsum': 'Produsi sel darah'
+    },
+    description: 'Tulang adalah jaringan keras yang membentuk kerangka tubuh. Menyokong tubuh, melindungi organ, memungkinkan gerakan, dan memproduksi sel darah di sumsum tulang.',
+    facts: [
+      'Bayi lahir dengan 270 tulang, dewasa 206',
+      'Tulang 5x lebih kuat dari besi',
+      'Tulang terpanjang: femur (paha)',
+      'Tulang terkecil: stapes (telinga)',
+      'Sumsum tulang produksi 200 miliar sel darah/hari',
+      'Tulang terus diperbarui setiap 10 tahun'
+    ]
+  },
+  nerve: {
+    icon: '⚡',
+    name: 'Saraf',
+    latin: 'Nervus',
+    stats: {
+      'Jumlah': '7 triliun',
+      'Panjang total': '75 km',
+      'Kecepatan': '120 m/s',
+      'Sel': 'Neuron'
+    },
+    description: 'Saraf adalah jaringan yang menghantarkan sinyal listrik antara otak dan seluruh tubuh. Mengontrol gerakan, sensasi, dan fungsi organ otomatis.',
+    facts: [
+      'Tubuh punya 7 triliun sel saraf',
+      'Saraf terpanjang: dari kaki ke otak (1 meter)',
+      'Sinyal saraf bergerak 120 m/s (432 km/jam)',
+      'Otak hasilkan listrik cukup untuk lampu kecil',
+      'Saraf tidak bisa regenerasi dengan baik',
+      'Nyeri bergerak 1 m/s, sentuhan 75 m/s'
+    ]
+  }
+};
+
+// ============ BODY PART POSITIONS FOR ZOOM ============
+const PART_POSITIONS = {
+  head: { x: 200, y: 80 },
+  neck: { x: 200, y: 165 },
+  chest: { x: 200, y: 260 },
+  abdomen: { x: 200, y: 395 },
+  leftArm: { x: 100, y: 290 },
+  rightArm: { x: 300, y: 290 },
+  leftThigh: { x: 175, y: 515 },
+  rightThigh: { x: 225, y: 515 },
+  leftCalf: { x: 175, y: 635 },
+  rightCalf: { x: 225, y: 635 }
+};
+
+const PART_NAMES = {
+  head: 'Kepala',
+  neck: 'Leher',
+  chest: 'Dada',
+  abdomen: 'Perut',
+  leftArm: 'Tangan Kiri',
+  rightArm: 'Tangan Kanan',
+  leftThigh: 'Paha Kiri',
+  rightThigh: 'Paha Kanan',
+  leftCalf: 'Betis Kiri',
+  rightCalf: 'Betis Kanan'
+};
+
+let currentPart = null;
+let isZoomed = false;
+
+// ============ WELCOME ============
+function startExploration() {
+  playWelcomeChime();
+  document.getElementById('welcomeOverlay').style.display = 'none';
+  
+  // Add click handlers to body parts
+  document.querySelectorAll('.body-part').forEach(part => {
+    part.addEventListener('click', handleBodyPartClick);
+  });
+  
+  // Add click handlers to organs
+  document.querySelectorAll('.organ').forEach(organ => {
+    organ.addEventListener('click', handleOrganClick);
+  });
+}
+
+// ============ BODY PART CLICK ============
+function handleBodyPartClick(e) {
+  const partName = e.target.getAttribute('data-part');
+  if (!partName) return;
+  
+  playClickSound();
+  currentPart = partName;
+  isZoomed = true;
+  
+  const bodyContainer = document.getElementById('bodyContainer');
+  const pos = PART_POSITIONS[partName];
+  
+  // Calculate offset to center the clicked part
+  const svgWidth = 400;
+  const svgHeight = 700;
+  const offsetX = (svgWidth / 2 - pos.x) / svgWidth * 100;
+  const offsetY = (svgHeight / 2 - pos.y) / svgHeight * 100;
+  
+  bodyContainer.style.transform = `translate(calc(-50% + ${offsetX}%), calc(-50% + ${offsetY}%)) scale(2.5)`;
+  bodyContainer.classList.add('zoomed');
+  
+  // Show back button
+  document.getElementById('backBtn').classList.add('show');
+  document.getElementById('hint').style.display = 'none';
+  
+  // After zoom, reveal organs
+  setTimeout(() => {
+    revealOrgans(partName);
+  }, 800);
+}
+
+function revealOrgans(partName) {
+  playRevealSound();
+  
+  // Make skin transparent
+  document.getElementById('skinLayer').classList.add('transparent');
+  
+  // Show organs layer
+  const organsLayer = document.getElementById('organsLayer');
+  organsLayer.style.display = 'block';
+  
+  // Hide all organ groups first
+  document.querySelectorAll('.organ-group').forEach(g => g.style.display = 'none');
+  
+  // Show specific organ group
+  const organGroup = document.querySelector(`.organ-group[data-group="${partName}"]`);
+  if (organGroup) {
+    organGroup.style.display = 'block';
+    
+    // Animate organs appearing
+    const organs = organGroup.querySelectorAll('.organ');
+    organs.forEach((organ, i) => {
+      setTimeout(() => {
+        organ.classList.add('visible');
+      }, i * 100);
+    });
+  }
+}
+
+function resetView() {
+  playClickSound();
+  
+  const bodyContainer = document.getElementById('bodyContainer');
+  bodyContainer.classList.remove('zoomed');
+  bodyContainer.style.transform = 'translate(-50%, -50%) scale(1)';
+  
+  // Hide organs
+  setTimeout(() => {
+    document.getElementById('skinLayer').classList.remove('transparent');
+    document.getElementById('organsLayer').style.display = 'none';
+    document.querySelectorAll('.organ').forEach(o => o.classList.remove('visible'));
+  }, 600);
+  
+  document.getElementById('backBtn').classList.remove('show');
+  document.getElementById('hint').style.display = 'block';
+  currentPart = null;
+  isZoomed = false;
+}
+
+// ============ ORGAN CLICK ============
+function handleOrganClick(e) {
+  const organName = e.target.getAttribute('data-organ');
+  if (!organName || !ORGAN_DATA[organName]) return;
+  
+  playClickSound();
+  showOrganInfo(organName);
+}
+
+function showOrganInfo(organName) {
+  const data = ORGAN_DATA[organName];
+  const modal = document.getElementById('organModal');
+  const content = document.getElementById('organModalContent');
+  
+  content.innerHTML = `
+    <button class="organ-modal-close" onclick="closeOrganModal()">✕</button>
+    
+    <div class="organ-modal-header">
+      <span class="organ-modal-icon">${data.icon}</span>
+      <h2 class="organ-modal-title">${data.name}</h2>
+      <p class="organ-modal-latin">${data.latin}</p>
+    </div>
+    
+    <div class="organ-stats">
+      ${Object.entries(data.stats).map(([key, val]) => `
+        <div class="organ-stat">
+          <div class="organ-stat-label">${key}</div>
+          <div class="organ-stat-value">${val}</div>
+        </div>
+      `).join('')}
+    </div>
+    
+    <div class="organ-modal-section">
+      <h3>📖 Tentang ${data.name}</h3>
+      <p>${data.description}</p>
+    </div>
+    
+    <div class="organ-modal-section">
+      <h3>✨ Fakta Menarik</h3>
+      <ul class="organ-facts">
+        ${data.facts.map(fact => `<li>${fact}</li>`).join('')}
+      </ul>
+    </div>
+  `;
+  
+  modal.classList.add('show');
+}
+
+function closeOrganModal() {
+  document.getElementById('organModal').classList.remove('show');
+}
+
+document.getElementById('organModal').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('organModal')) {
+    closeOrganModal();
+  }
+});
+
+// ============ INIT ============
+// Play welcome sound on first interaction
+document.addEventListener('click', function init() {
+  initAudio();
+  document.removeEventListener('click', init);
+}, { once: true });
+</script>
+
+</body>
+</html>
+
